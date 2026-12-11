@@ -4,9 +4,9 @@ from unittest.mock import MagicMock, mock_open, patch
 
 import pytest
 
-import coverage_ai.utils
+import coveragent.utils
 
-from coverage_ai.unit_test_generator import UnitTestGenerator
+from coveragent.unit_test_generator import UnitTestGenerator
 
 
 class TestUnitTestGenerator:
@@ -27,7 +27,7 @@ class TestUnitTestGenerator:
                 mock_open(read_data="file content").return_value,
             ]
             included_files = ["invalid_file1.txt", "valid_file2.txt"]
-            result = coverage_ai.utils.get_included_files(
+            result = coveragent.utils.get_included_files(
                 included_files, disable_tokens=True
             )
             # Assert that only the valid file content is returned
@@ -43,7 +43,7 @@ class TestUnitTestGenerator:
         """
         with patch("builtins.open", mock_open(read_data="file content")):
             included_files = ["file1.txt", "file2.txt"]
-            result = coverage_ai.utils.get_included_files(
+            result = coveragent.utils.get_included_files(
                 included_files, disable_tokens=True
             )
             # Assert that the content of both files is returned correctly

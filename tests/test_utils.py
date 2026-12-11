@@ -1,5 +1,4 @@
-import coverage_ai.utils as utils
-
+import coveragent.utils as utils
 
 HASH_DISPLAY_LENGTH = 12
 

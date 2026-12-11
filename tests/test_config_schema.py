@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
-from coverage_ai.settings.config_schema import CoverAgentConfig, CoverageType
+from coveragent.settings.config_schema import CoverAgentConfig, CoverageType
 
 
 class TestCoverAgentConfig:
@@ -125,7 +125,7 @@ class TestCoverAgentConfig:
             assert config.log_db_path == "logs.db"
             assert config.test_command == "pytest"
 
-    @patch("coverage_ai.settings.config_schema.get_settings")
+    @patch("coveragent.settings.config_schema.get_settings")
     def test_from_cli_args_with_defaults(self, mock_get_settings, sample_args):
         """
         Test the from_cli_args_with_defaults method with default settings.
@@ -191,7 +191,7 @@ class TestCoverAgentConfig:
         assert config.model == mock_default_config["model"]
         assert config.api_base == mock_default_config["api_base"]
 
-    @patch("coverage_ai.settings.config_schema.get_settings")
+    @patch("coveragent.settings.config_schema.get_settings")
     def test_from_cli_args_with_defaults_empty_settings(
         self, mock_get_settings, sample_args
     ):

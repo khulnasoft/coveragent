@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
-from coverage_ai.custom_logger import CustomLogger
+from coveragent.custom_logger import CustomLogger
 
 
 class TestCustomLogger:

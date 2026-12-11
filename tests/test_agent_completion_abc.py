@@ -1,6 +1,6 @@
 import pytest
 
-from coverage_ai.agent_completion_abc import AgentCompletionABC
+from coveragent.agent_completion_abc import AgentCompletionABC
 
 
 # Dummy subclass that calls the parent's abstract method (executing "pass") then returns dummy values.

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from coverage_ai.lsp_logic.file_map.queries.get_queries import get_queries_scheme
+from coveragent.lsp_logic.file_map.queries.get_queries import get_queries_scheme
 
 
 class TestGetQueries(unittest.TestCase):
@@ -12,27 +12,68 @@ class TestGetQueries(unittest.TestCase):
     def setUp(self):
         """Set up test fixtures"""
         self.temp_dir = tempfile.mkdtemp()
-        self.original_path = Path(__file__).parent.parent / "coverage_ai" / "lsp_logic" / "file_map" / "queries"
-        
+        self.original_path = (
+            Path(__file__).parent.parent
+            / "src"
+            / "coveragent"
+            / "lsp_logic"
+            / "file_map"
+            / "queries"
+        )
+
         # List of all supported languages
         self.supported_languages = [
-            "arduino", "c", "cpp", "c_sharp", "chatito", "clojure", "commonlisp",
-            "d", "dart", "elisp", "elixir", "elm", "fortran", "gleam", "go",
-            "haskell", "hcl", "java", "javascript", "julia", "kotlin", "lua",
-            "matlab", "ocaml", "php", "pony", "properties", "python", "ql",
-            "r", "racket", "ruby", "rust", "scala", "solidity", "swift",
-            "typescript", "udev", "zig"
+            "arduino",
+            "c",
+            "cpp",
+            "c_sharp",
+            "chatito",
+            "clojure",
+            "commonlisp",
+            "d",
+            "dart",
+            "elisp",
+            "elixir",
+            "elm",
+            "fortran",
+            "gleam",
+            "go",
+            "haskell",
+            "hcl",
+            "java",
+            "javascript",
+            "julia",
+            "kotlin",
+            "lua",
+            "matlab",
+            "ocaml",
+            "php",
+            "pony",
+            "properties",
+            "python",
+            "ql",
+            "r",
+            "racket",
+            "ruby",
+            "rust",
+            "scala",
+            "solidity",
+            "swift",
+            "typescript",
+            "udev",
+            "zig",
         ]
 
     def tearDown(self):
         """Clean up test fixtures"""
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_all_supported_languages_load_queries(self):
         """Test that all supported languages can load their queries"""
         failed_languages = []
-        
+
         for lang in self.supported_languages:
             try:
                 queries = get_queries_scheme(lang)
@@ -40,9 +81,12 @@ class TestGetQueries(unittest.TestCase):
                     failed_languages.append(f"{lang}: Empty queries")
             except Exception as e:
                 failed_languages.append(f"{lang}: {str(e)}")
-        
-        self.assertEqual(len(failed_languages), 0, 
-                        f"Failed to load queries for languages: {failed_languages}")
+
+        self.assertEqual(
+            len(failed_languages),
+            0,
+            f"Failed to load queries for languages: {failed_languages}",
+        )
 
     def test_standard_naming_convention(self):
         """Test standard tree-sitter-{lang}-tags.scm naming"""
@@ -57,7 +101,7 @@ class TestGetQueries(unittest.TestCase):
         temp_query_path = os.path.join(self.temp_dir, "speciallang-tags.scm")
         with open(temp_query_path, "w") as f:
             f.write("(special) @name.definition.class")
-        
+
         # Test would require mocking, so we test zig directly
         queries = get_queries_scheme("zig")
         self.assertTrue(len(queries) > 0, "Zig queries should load successfully")
@@ -89,7 +133,7 @@ class TestGetQueries(unittest.TestCase):
         # Test with different cases
         queries_lower = get_queries_scheme("python")
         queries_upper = get_queries_scheme("PYTHON")
-        
+
         # Should handle case appropriately (tree-sitter languages are typically lowercase)
         self.assertTrue(len(queries_lower) > 0, "Lowercase language should work")
 
@@ -101,29 +145,31 @@ class TestGetQueries(unittest.TestCase):
             "javascript": ["@name.definition.function", "@name.definition.class"],
             "rust": ["@name.definition.function", "@name.definition.class"],
         }
-        
+
         for lang, expected_patterns in test_languages.items():
             queries = get_queries_scheme(lang)
             for pattern in expected_patterns:
-                self.assertIn(pattern, queries, 
-                            f"{lang} queries should contain {pattern}")
+                self.assertIn(
+                    pattern, queries, f"{lang} queries should contain {pattern}"
+                )
 
     def test_performance_load_time(self):
         """Test that query loading is reasonably fast"""
         import time
-        
+
         start_time = time.time()
-        
+
         # Load queries for all supported languages
         for lang in self.supported_languages:
             get_queries_scheme(lang)
-        
+
         end_time = time.time()
         load_time = end_time - start_time
-        
+
         # Should load all queries in under 1 second
-        self.assertLess(load_time, 1.0, 
-                       f"Loading all queries took too long: {load_time:.3f}s")
+        self.assertLess(
+            load_time, 1.0, f"Loading all queries took too long: {load_time:.3f}s"
+        )
 
 
 if __name__ == "__main__":

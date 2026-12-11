@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from coverage_ai.main import main, parse_args
+from coveragent.main import main, parse_args
 
 
 @pytest.fixture
@@ -68,9 +68,9 @@ def base_args():
 
 
 class TestMain:
-    """Test suite for the main functionalities of the coverage_ai module."""
+    """Test suite for the main functionalities of the coveragent module."""
 
-    @patch("coverage_ai.settings.config_loader.get_settings")
+    @patch("coveragent.settings.config_loader.get_settings")
     def test_parse_args(self, mock_get_settings, mock_settings):
         """Test the parse_args function to ensure it correctly parses command-line arguments."""
         mock_get_settings.return_value = {"default": mock_settings}
@@ -103,20 +103,20 @@ class TestMain:
             assert args.desired_coverage == 90
             assert args.max_iterations == 10
 
-    @patch("coverage_ai.settings.config_loader.get_settings")
-    @patch("coverage_ai.main.CoverAgent")
+    @patch("coveragent.settings.config_loader.get_settings")
+    @patch("coveragent.main.CoverAgent")
     def test_main_source_file_not_found(
-        self, mock_coverage_ai, mock_get_settings, mock_settings, base_args
+        self, mock_coveragent, mock_get_settings, mock_settings, base_args
     ):
         """Test FileNotFoundError when source file is not found."""
         mock_get_settings.return_value = {"default": mock_settings}
 
-        with patch("coverage_ai.main.parse_args", return_value=base_args):
+        with patch("coveragent.main.parse_args", return_value=base_args):
             mock_agent = MagicMock()
             mock_agent.run.side_effect = FileNotFoundError(
                 f"Source file not found at {base_args.source_file_path}"
             )
-            mock_coverage_ai.return_value = mock_agent
+            mock_coveragent.return_value = mock_agent
 
             with pytest.raises(FileNotFoundError) as exc_info:
                 main()
@@ -126,20 +126,20 @@ class TestMain:
                 == f"Source file not found at {base_args.source_file_path}"
             )
 
-    @patch("coverage_ai.settings.config_loader.get_settings")
-    @patch("coverage_ai.main.CoverAgent")
+    @patch("coveragent.settings.config_loader.get_settings")
+    @patch("coveragent.main.CoverAgent")
     def test_main_test_file_not_found(
-        self, mock_coverage_ai, mock_get_settings, mock_settings, base_args
+        self, mock_coveragent, mock_get_settings, mock_settings, base_args
     ):
         """Test FileNotFoundError when test file is not found."""
         mock_get_settings.return_value = {"default": mock_settings}
 
-        with patch("coverage_ai.main.parse_args", return_value=base_args):
+        with patch("coveragent.main.parse_args", return_value=base_args):
             mock_agent = MagicMock()
             mock_agent.run.side_effect = FileNotFoundError(
                 f"Test file not found at {base_args.test_file_path}"
             )
-            mock_coverage_ai.return_value = mock_agent
+            mock_coveragent.return_value = mock_agent
 
             with pytest.raises(FileNotFoundError) as exc_info:
                 main()
@@ -149,24 +149,24 @@ class TestMain:
                 == f"Test file not found at {base_args.test_file_path}"
             )
 
-    @patch("coverage_ai.settings.config_loader.get_settings")
-    @patch("coverage_ai.main.CoverAgent")
+    @patch("coveragent.settings.config_loader.get_settings")
+    @patch("coveragent.main.CoverAgent")
     def test_main_calls_agent_run(
-        self, mock_coverage_ai, mock_get_settings, mock_settings, base_args
+        self, mock_coveragent, mock_get_settings, mock_settings, base_args
     ):
         """Test that main correctly initializes and runs the CoverAgent."""
         mock_get_settings.return_value = {"default": mock_settings}
 
-        with patch("coverage_ai.main.parse_args", return_value=base_args):
+        with patch("coveragent.main.parse_args", return_value=base_args):
             mock_agent = MagicMock()
-            mock_coverage_ai.return_value = mock_agent
+            mock_coveragent.return_value = mock_agent
 
             main()
 
-            mock_coverage_ai.assert_called_once()
+            mock_coveragent.assert_called_once()
             mock_agent.run.assert_called_once()
 
-    @patch("coverage_ai.settings.config_loader.get_settings")
+    @patch("coveragent.settings.config_loader.get_settings")
     def test_parse_args_with_max_run_time(self, mock_get_settings, mock_settings):
         """Test parsing of max-run-time-sec argument."""
         mock_get_settings.return_value = {"default": mock_settings}
@@ -191,3 +191,51 @@ class TestMain:
         ):
             args = parse_args(mock_settings)
             assert args.max_run_time_sec == 45
+
+    @patch("coveragent.settings.config_loader.get_settings")
+    def test_parse_args_interactive_relaxes_required(
+        self, mock_get_settings, mock_settings
+    ):
+        """Interactive mode should not require the mandatory file/command args."""
+        mock_get_settings.return_value = {"default": mock_settings}
+
+        with patch("sys.argv", ["program.py", "--interactive"]):
+            args = parse_args(mock_settings, interactive=True)
+
+        assert args.interactive is True
+        assert args.source_file_path is None
+        assert args.test_file_path is None
+        assert args.code_coverage_report_path is None
+        assert args.test_command is None
+
+    @patch("coveragent.settings.config_loader.get_settings")
+    def test_parse_args_interactive_short_flag(self, mock_get_settings, mock_settings):
+        """The -i shorthand should also enable interactive mode."""
+        mock_get_settings.return_value = {"default": mock_settings}
+
+        with patch("sys.argv", ["program.py", "-i"]):
+            args = parse_args(mock_settings, interactive=True)
+
+        assert args.interactive is True
+
+    @patch("coveragent.main.cli_ui.run_interactive_wizard")
+    @patch("coveragent.main.CoverAgent")
+    @patch("coveragent.settings.config_loader.get_settings")
+    def test_main_interactive_runs_wizard(
+        self,
+        mock_get_settings,
+        mock_coveragent,
+        mock_wizard,
+        mock_settings,
+        base_args,
+    ):
+        """main() should invoke the interactive wizard when --interactive is passed."""
+        mock_get_settings.return_value = {"default": mock_settings}
+        mock_wizard.return_value = base_args
+        mock_coveragent.return_value = MagicMock()
+
+        with patch("sys.argv", ["program.py", "--interactive"]):
+            main()
+
+        mock_wizard.assert_called_once()
+        mock_coveragent.return_value.run.assert_called_once()

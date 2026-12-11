@@ -9,9 +9,9 @@ import docker
 from dotenv import load_dotenv
 from dynaconf import Dynaconf
 
-from coverage_ai.custom_logger import CustomLogger
-from coverage_ai.main import parse_args
-from coverage_ai.settings.config_loader import get_settings
+from coveragent.custom_logger import CustomLogger
+from coveragent.main import parse_args
+from coveragent.settings.config_loader import get_settings
 from tests_integration.docker_utils import (
     clean_up_docker_container,
     copy_file_to_docker_container,
@@ -21,7 +21,6 @@ from tests_integration.docker_utils import (
     run_command_in_docker_container,
     run_docker_container,
 )
-
 
 load_dotenv()
 logger = CustomLogger.get_logger(__name__)
@@ -70,7 +69,7 @@ def run_test(test_args: argparse.Namespace) -> None:
             container, container_config["command"], container_config["exec_env"]
         )
     except InvalidTestArgsError as e:
-        logger.error(f"Invalid cover-agent arguments: {e}")
+        logger.error(f"Invalid coveragent arguments: {e}")
         return
     except Exception as e:
         logger.error(f"Error during test execution: {e}")
@@ -164,7 +163,7 @@ def execute_test_in_container(container, command: list, exec_env: dict) -> None:
     """
     Executes a test command inside a Docker container.
 
-    This function copies the `cover-agent` binary to the container and runs the specified
+    This function copies the `coveragent` binary to the container and runs the specified
     test command within the container using the provided execution environment.
 
     Args:
@@ -177,8 +176,8 @@ def execute_test_in_container(container, command: list, exec_env: dict) -> None:
     """
     copy_file_to_docker_container(
         container,
-        SETTINGS.coverage_ai_host_folder,
-        SETTINGS.coverage_ai_container_folder,
+        SETTINGS.coveragent_host_folder,
+        SETTINGS.coveragent_container_folder,
     )
     run_command_in_docker_container(container, command, exec_env)
 
@@ -262,7 +261,7 @@ def compose_test_command(test_args: argparse.Namespace) -> list:
     """
     Composes the test command to be executed inside the Docker container.
 
-    This function generates a list of command-line arguments for the `cover-agent` tool
+    This function generates a list of command-line arguments for the `coveragent` tool
     based on the provided test arguments. It includes mandatory arguments such as file paths,
     test commands, and coverage settings, as well as optional arguments like model, API base,
     and log database path.
@@ -272,10 +271,10 @@ def compose_test_command(test_args: argparse.Namespace) -> list:
                                          including file paths, coverage settings, and optional parameters.
 
     Returns:
-        list: A list of strings representing the command-line arguments for the `cover-agent` tool.
+        list: A list of strings representing the command-line arguments for the `coveragent` tool.
     """
     command = [
-        "/usr/local/bin/cover-agent",
+        "/usr/local/bin/coveragent",
         "--source-file-path",
         test_args.source_file_path,
         "--test-file-path",
@@ -294,7 +293,7 @@ def compose_test_command(test_args: argparse.Namespace) -> list:
         str(test_args.max_run_time_sec),
     ]
 
-    if test_args.strict_coverage:
+    if getattr(test_args, "strict_coverage", False):
         command.append("--strict-coverage")
 
     if test_args.model:
@@ -342,6 +341,7 @@ def log_test_args(test_args: argparse.Namespace, max_value_len=65) -> None:
         if len(value_str) > max_value_len:
             value_str = f"{value_str[:max_value_len]}..."
         logger.info(f"{key:35}: {value_str}")
+
 
 def parse_extra_args(settings: Dynaconf) -> argparse.Namespace:
     """

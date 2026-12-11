@@ -11,10 +11,9 @@ from docker.errors import APIError, BuildError, DockerException
 from docker.models.containers import Container
 from rich.progress import Progress, TextColumn
 
-from coverage_ai.custom_logger import CustomLogger
-from coverage_ai.settings.config_loader import get_settings
-from coverage_ai.utils import truncate_hash
-
+from coveragent.custom_logger import CustomLogger
+from coveragent.settings.config_loader import get_settings
+from coveragent.utils import truncate_hash
 
 logger = CustomLogger.get_logger(__name__)
 
@@ -77,7 +76,7 @@ def get_docker_image(
     logger.info(
         f"Starting to get the Docker image {docker_image} with platform {platform}..."
     )
-    image_tag = "cover-agent-image"
+    image_tag = "coveragent-image"
 
     try:
         if dockerfile:

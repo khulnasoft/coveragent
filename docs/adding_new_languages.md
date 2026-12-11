@@ -10,7 +10,7 @@ The FileMap class uses tree-sitter queries to analyze code structure and extract
 
 Query files are located in:
 ```
-coverage_ai/lsp_logic/file_map/queries/
+src/coveragent/lsp_logic/file_map/queries/
 ```
 
 Two naming conventions are supported:
@@ -24,10 +24,10 @@ Two naming conventions are supported:
 Create a new query file with the appropriate naming convention:
 ```bash
 # Standard naming (recommended)
-touch coverage_ai/lsp_logic/file_map/queries/tree-sitter-mylang-tags.scm
+touch src/coveragent/lsp_logic/file_map/queries/tree-sitter-mylang-tags.scm
 
 # Special naming (for languages with unique requirements)
-touch coverage_ai/lsp_logic/file_map/queries/mylang-tags.scm
+touch src/coveragent/lsp_logic/file_map/queries/mylang-tags.scm
 ```
 
 ### 2. Define Query Patterns
@@ -103,7 +103,7 @@ Different languages have different grammar structures. Here are examples:
 Use the built-in testing framework:
 
 ```python
-from coverage_ai.lsp_logic.file_map.queries.get_queries import get_queries_scheme
+from coveragent.lsp_logic.file_map.queries.get_queries import get_queries_scheme
 
 # Test query loading
 queries = get_queries_scheme("mylang")

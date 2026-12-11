@@ -4,13 +4,13 @@ on:
   push:
     branches: [ main, develop ]
     paths:
-      - 'coverage_ai/lsp_logic/file_map/queries/**'
+      - 'src/coveragent/lsp_logic/file_map/queries/**'
       - 'tests/test_get_queries.py'
       - 'benchmark_queries.py'
   pull_request:
     branches: [ main ]
     paths:
-      - 'coverage_ai/lsp_logic/file_map/queries/**'
+      - 'src/coveragent/lsp_logic/file_map/queries/**'
       - 'tests/test_get_queries.py'
       - 'benchmark_queries.py'
   schedule:
@@ -47,7 +47,7 @@ jobs:
         
     - name: Run query loading tests
       run: |
-        python -m pytest tests/test_get_queries.py -v --cov=coverage_ai.lsp_logic.file_map.queries --cov-report=xml
+        python -m pytest tests/test_get_queries.py -v --cov=coveragent.lsp_logic.file_map.queries --cov-report=xml
         
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v3
@@ -163,7 +163,7 @@ jobs:
         import os
         from pathlib import Path
         
-        queries_dir = Path('coverage_ai/lsp_logic/file_map/queries')
+        queries_dir = Path('src/coveragent/lsp_logic/file_map/queries')
         errors = []
         
         for query_file in queries_dir.glob('*.scm'):
@@ -223,7 +223,7 @@ jobs:
         import tempfile
         import os
         from pathlib import Path
-        from coverage_ai.lsp_logic.file_map.file_map import FileMap
+        from coveragent.lsp_logic.file_map.file_map import FileMap
         
         # Test with multiple languages
         test_files = {
@@ -296,13 +296,13 @@ impl TestStruct {
     - name: Run Bandit Security Scan
       run: |
         pip install bandit
-        bandit -r coverage_ai/lsp_logic/file_map/ -f json -o bandit-report.json || true
-        bandit -r coverage_ai/lsp_logic/file_map/
+        bandit -r src/coveragent/lsp_logic/file_map/ -f json -o bandit-report.json || true
+        bandit -r src/coveragent/lsp_logic/file_map/
         
     - name: Check for hardcoded secrets
       run: |
         # Basic secret scanning in query files
-        if grep -r -i "password\|secret\|token\|key" coverage_ai/lsp_logic/file_map/queries/; then
+        if grep -r -i "password\|secret\|token\|key" src/coveragent/lsp_logic/file_map/queries/; then
           echo "❌ Potential hardcoded secrets found in query files"
           exit 1
         else

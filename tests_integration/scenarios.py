@@ -1,10 +1,9 @@
-from coverage_ai.settings.config_schema import CoverageType
-
+from coveragent.settings.config_schema import CoverageType
 
 TESTS = [
     # C Calculator Example
     {
-        "docker_image": "embeddeddevops/c_cli:latest",
+        "docker_image": "khulnasoft/c_cli:latest",
         "source_file_path": "calc.c",
         "test_file_path": "test_calc.c",
         "code_coverage_report_path": "coverage_filtered.info",
@@ -15,7 +14,7 @@ TESTS = [
     },
     # C++ Calculator Example
     {
-        "docker_image": "embeddeddevops/cpp_cli:latest",
+        "docker_image": "khulnasoft/cpp_cli:latest",
         "source_file_path": "calculator.cpp",
         "test_file_path": "test_calculator.cpp",
         "code_coverage_report_path": "coverage.xml",
@@ -24,7 +23,7 @@ TESTS = [
     },
     # C# Calculator Web Service
     {
-        "docker_image": "embeddeddevops/csharp_webservice:latest",
+        "docker_image": "khulnasoft/csharp_webservice:latest",
         "source_file_path": "CalculatorApi/CalculatorController.cs",
         "test_file_path": "CalculatorApi.Tests/CalculatorControllerTests.cs",
         "code_coverage_report_path": "CalculatorApi.Tests/TestResults/coverage.cobertura.xml",
@@ -37,7 +36,7 @@ TESTS = [
     },
     # Go Webservice Example
     {
-        "docker_image": "embeddeddevops/go_webservice:latest",
+        "docker_image": "khulnasoft/go_webservice:latest",
         "source_file_path": "app.go",
         "test_file_path": "app_test.go",
         "test_command": (
@@ -47,7 +46,7 @@ TESTS = [
     },
     # Java Gradle example
     {
-        "docker_image": "embeddeddevops/java_gradle:latest",
+        "docker_image": "khulnasoft/java_gradle:latest",
         "source_file_path": "src/main/java/com/davidparry/cover/SimpleMathOperations.java",
         "test_file_path": "src/test/groovy/com/davidparry/cover/SimpleMathOperationsSpec.groovy",
         "test_command": r"./gradlew clean test jacocoTestReport",
@@ -57,7 +56,7 @@ TESTS = [
     },
     # Java Spring Calculator example
     {
-        "docker_image": "embeddeddevops/java_spring_calculator:latest",
+        "docker_image": "khulnasoft/java_spring_calculator:latest",
         "source_file_path": "src/main/java/com/example/calculator/controller/CalculatorController.java",
         "test_file_path": "src/test/java/com/example/calculator/controller/CalculatorControllerTest.java",
         "test_command": r"mvn verify",
@@ -66,7 +65,7 @@ TESTS = [
     },
     # VanillaJS Example
     {
-        "docker_image": "embeddeddevops/js_vanilla:latest",
+        "docker_image": "khulnasoft/js_vanilla:latest",
         "source_file_path": "ui.js",
         "test_file_path": "ui.test.js",
         "test_command": r"npm run test:coverage",
@@ -74,7 +73,7 @@ TESTS = [
     },
     # Python FastAPI Example
     {
-        "docker_image": "embeddeddevops/python_fastapi:latest",
+        "docker_image": "khulnasoft/python_fastapi:latest",
         "source_file_path": "app.py",
         "test_file_path": "test_app.py",
         "test_command": r"pytest --cov=. --cov-report=xml --cov-report=term",
@@ -82,7 +81,7 @@ TESTS = [
     },
     # React Calculator Example
     {
-        "docker_image": "embeddeddevops/react_calculator:latest",
+        "docker_image": "khulnasoft/react_calculator:latest",
         "source_file_path": "src/modules/Calculator.js",
         "test_file_path": "src/tests/Calculator.test.js",
         "test_command": r"npm run test",
@@ -91,7 +90,7 @@ TESTS = [
     },
     # Ruby Sinatra Example
     {
-        "docker_image": "embeddeddevops/ruby_sinatra:latest",
+        "docker_image": "khulnasoft/ruby_sinatra:latest",
         "source_file_path": "app.rb",
         "test_file_path": "test_app.rb",
         "test_command": r"ruby test_app.rb",
@@ -99,7 +98,7 @@ TESTS = [
     },
     # TypeScript Calculator Example
     {
-        "docker_image": "embeddeddevops/typescript_calculator:latest",
+        "docker_image": "khulnasoft/typescript_calculator:latest",
         "source_file_path": "src/modules/Calculator.ts",
         "test_file_path": "tests/Calculator.test.ts",
         "test_command": r"npm run test",
@@ -107,7 +106,7 @@ TESTS = [
     },
     # Rust CLI Example
     {
-        "docker_image": "embeddeddevops/rust_cli:latest",
+        "docker_image": "khulnasoft/rust_cli:latest",
         "source_file_path": "src/main.rs",
         "test_file_path": "src/main.rs",
         "test_command": r"cargo test",
@@ -118,7 +117,7 @@ TESTS = [
     },
     # Svelte Calculator Example
     {
-        "docker_image": "embeddeddevops/svelte_calculator:latest",
+        "docker_image": "khulnasoft/svelte_calculator:latest",
         "source_file_path": "src/lib/components/Calculator.svelte",
         "test_file_path": "src/lib/utils/calculator.test.js",
         "test_command": r"npm run test:coverage",
@@ -128,7 +127,7 @@ TESTS = [
     },
     # Vue Calculator Example
     {
-        "docker_image": "embeddeddevops/vue_calculator:latest",
+        "docker_image": "khulnasoft/vue_calculator:latest",
         "source_file_path": "src/components/Calculator.vue",
         "test_file_path": "src/utils/calculator.test.js",
         "test_command": r"npm run test:coverage",
@@ -138,7 +137,7 @@ TESTS = [
     },
     # Flutter Calculator Example
     {
-        "docker_image": "embeddeddevops/flutter_calculator:latest",
+        "docker_image": "khulnasoft/flutter_calculator:latest",
         "source_file_path": "lib/calculator.dart",
         "test_file_path": "test/calculator_test.dart",
         "test_command": r"flutter test --coverage",
@@ -149,18 +148,18 @@ TESTS = [
     },
     # Haskell Calculator Example
     {
-        "docker_image": "embeddeddevops/haskell_calc:latest",
+        "docker_image": "khulnasoft/haskell_calc:latest",
         "source_file_path": "src/Lib.hs",
         "test_file_path": "test/LibSpec.hs",
         "test_command": r"cabal test --test-show-details=direct",
         "code_coverage_report_path": "tix/haskell_calc.tix",
-        "coverage_type": CoverageType.HPC.value,
+        "coverage_type": "hpc",
         "max_iterations": 4,
         "desired_coverage": 55,
     },
     # Python FastAPI ML Example
     {
-        "docker_image": "embeddeddevops/python_fastapi_ml:latest",
+        "docker_image": "khulnasoft/python_fastapi_ml:latest",
         "source_file_path": "app.py",
         "test_file_path": "test_app.py",
         "test_command": r"pytest --cov=app --cov-report=xml --cov-report=term",
@@ -170,7 +169,7 @@ TESTS = [
     },
     # Docker Demo Example
     {
-        "docker_image": "embeddeddevops/docker_demo:latest",
+        "docker_image": "khulnasoft/docker_demo:latest",
         "source_file_path": "server.js",
         "test_file_path": "test/server.test.js",
         "test_command": r"npm run test:coverage",

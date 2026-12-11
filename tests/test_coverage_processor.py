@@ -2,7 +2,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from coverage_ai.coverage_processor import CoverageProcessor
+from coveragent.coverage_processor import CoverageProcessor
 
 
 @pytest.fixture
@@ -36,7 +36,7 @@ def mock_xml_tree(monkeypatch):
         root = ET.ElementTree(ET.fromstring(xml_str))
         return root
 
-    monkeypatch.setattr("defusedxml.etree.ElementTree.parse", mock_parse)
+    monkeypatch.setattr("coveragent.coverage_processor.SafeET.parse", mock_parse)
 
 
 class TestCoverageProcessor:
@@ -102,11 +102,11 @@ class TestCoverageProcessor:
         """
         # Mocking the necessary methods
         mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.extract_package_and_class_java",
+            "coveragent.coverage_processor.CoverageProcessor.extract_package_and_class_java",
             return_value=("com.example", "Example"),
         )
         mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_missed_covered_lines_jacoco_xml",
+            "coveragent.coverage_processor.CoverageProcessor.parse_missed_covered_lines_jacoco_xml",
             return_value=([], []),
         )
 
@@ -310,10 +310,10 @@ class TestCoverageProcessor:
         Tests the process_coverage_report method for verifying and parsing the coverage report.
         """
         mock_verify = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.verify_report_update"
+            "coveragent.coverage_processor.CoverageProcessor.verify_report_update"
         )
         mock_parse = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_coverage_report",
+            "coveragent.coverage_processor.CoverageProcessor.parse_coverage_report",
             return_value=([], [], 0.0),
         )
 
@@ -416,7 +416,7 @@ class TestCoverageProcessor:
         Tests that parse_coverage_report_jacoco raises a ValueError for unsupported JaCoCo report formats.
         """
         mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.extract_package_and_class_java",
+            "coveragent.coverage_processor.CoverageProcessor.extract_package_and_class_java",
             return_value=("com.example", "Example"),
         )
 
@@ -433,7 +433,7 @@ class TestCoverageProcessor:
         Tests that parse_missed_covered_lines_jacoco_xml returns empty lists when the source file is not found in the XML report.
         """
         mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.extract_package_and_class_java",
+            "coveragent.coverage_processor.CoverageProcessor.extract_package_and_class_java",
             return_value=("com.example", "Example"),
         )
 
@@ -480,7 +480,7 @@ class TestCoverageProcessor:
         Tests parsing of missed and covered lines from a JaCoCo XML report.
         """
         mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.extract_package_and_class_java",
+            "coveragent.coverage_processor.CoverageProcessor.extract_package_and_class_java",
             return_value=("com.example", "Example"),
         )
 
@@ -525,7 +525,7 @@ class TestCoverageProcessor:
         Tests parsing of missed and covered lines from a JaCoCo XML report for a Kotlin file.
         """
         mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.extract_package_and_class_kotlin",
+            "coveragent.coverage_processor.CoverageProcessor.extract_package_and_class_kotlin",
             return_value=("com.example", "Example"),
         )
 
@@ -596,7 +596,7 @@ class TestCoverageProcessor:
         Tests that parse_coverage_report calls parse_coverage_report_lcov when the feature flag is enabled.
         """
         mock_parse_lcov = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_coverage_report_lcov",
+            "coveragent.coverage_processor.CoverageProcessor.parse_coverage_report_lcov",
             return_value=([], [], 0.0),
         )
         processor = CoverageProcessor(
@@ -611,7 +611,7 @@ class TestCoverageProcessor:
         Tests that parse_coverage_report calls parse_coverage_report_cobertura when the feature flag is enabled.
         """
         mock_parse_cobertura = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_coverage_report_cobertura",
+            "coveragent.coverage_processor.CoverageProcessor.parse_coverage_report_cobertura",
             return_value=([], [], 0.0),
         )
         processor = CoverageProcessor(
@@ -626,7 +626,7 @@ class TestCoverageProcessor:
         Tests that parse_coverage_report calls parse_coverage_report_jacoco when the feature flag is enabled.
         """
         mock_parse_jacoco = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_coverage_report_jacoco",
+            "coveragent.coverage_processor.CoverageProcessor.parse_coverage_report_jacoco",
             return_value=([], [], 0.0),
         )
         processor = CoverageProcessor(
@@ -686,7 +686,7 @@ class TestCoverageProcessor:
         Tests that parse_coverage_report calls parse_coverage_report_jacoco when the feature flag is disabled.
         """
         mock_parse_jacoco = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_coverage_report_jacoco",
+            "coveragent.coverage_processor.CoverageProcessor.parse_coverage_report_jacoco",
             return_value=([], [], 0.0),
         )
         processor = CoverageProcessor(
@@ -716,7 +716,7 @@ class TestCoverageProcessor:
         Tests that parse_coverage_report calls parse_coverage_report_lcov when the feature flag is disabled.
         """
         mock_parse_lcov = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_coverage_report_lcov",
+            "coveragent.coverage_processor.CoverageProcessor.parse_coverage_report_lcov",
             return_value=([], [], 0.0),
         )
         processor = CoverageProcessor(
@@ -732,7 +732,7 @@ class TestCoverageProcessor:
         """
         # Mock the parse_json_diff_coverage_report method
         mock_parse_json = mocker.patch(
-            "coverage_ai.coverage_processor.CoverageProcessor.parse_json_diff_coverage_report",
+            "coveragent.coverage_processor.CoverageProcessor.parse_json_diff_coverage_report",
             return_value=([1, 3, 5], [2, 4, 6], 0.5),
         )
 

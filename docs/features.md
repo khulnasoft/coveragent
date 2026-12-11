@@ -1,4 +1,4 @@
-# Cover Agent Feature Flags
+# CoverAgent Feature Flags
 
 ## Features Overview
 
@@ -10,7 +10,7 @@ Generates targeted tests for changes between branches, helping ensure new code i
   - `--branch=<branch_name>`: Specifies a branch for comparison (default: `main`).
 - **Usage**:
   ```bash
-  python coverage_ai/main.py --diff-coverage --branch=develop
+  python src/coveragent/main.py --diff-coverage --branch=develop
   ```
   This example compares the current branch with `develop`, generating tests for new changes.
 
@@ -23,7 +23,7 @@ Accepts tests if they increase coverage for any file in the report, regardless o
   - `--use-report-coverage-feature-flag`: Activates this feature to accept any coverage increase as sufficient.
 - **Usage**:
   ```bash
-  python coverage_ai/main.py --use-report-coverage-feature-flag
+  python src/coveragent/main.py --use-report-coverage-feature-flag
   ```
   This example accepts tests that improve coverage anywhere in the report.
 

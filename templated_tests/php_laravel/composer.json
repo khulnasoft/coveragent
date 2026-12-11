@@ -1,5 +1,5 @@
 {
-    "name": "coverage-ai/php_laravel",
+    "name": "coveragent/php_laravel",
     "description": "PHP Laravel calculator API",
     "type": "project",
     "require": {

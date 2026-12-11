@@ -3,16 +3,14 @@
 New mode - scan an entire repo, auto identify the test files, auto collect context for each test file, and extend the test suite with new tests.
 How to run:
 
-1) Install cover-agent on your existing project venv: `pip install git+https://github.com/KhulnaSoft/cover-agent.git`
+1) Install coveragent on your existing project venv: `pip install git+https://github.com/khulnasoft/coveragent.git`
 2) If your project doesn't have a `pyproject.toml` file, create one with:
 ```
-[tool.poetry]
-name = "cover-agent"
+[project]
+name = "coveragent"
 version = "0.0.0" # Placeholder
-description = "Cover Agent Tool"
-authors = ["KhulnaSoft"]
-license = "AGPL-3.0 license"
-readme = "README.md"
+description = "CoverAgent Tool"
+requires-python = ">=3.9"
 ```
 3) Create a branch in your repo (we want to extend the tests on a dedicated branch)
 4) cd to your repo root
@@ -23,7 +21,7 @@ export AWS_ACCESS_KEY_ID=...
 export AWS_SECRET_ACCESS_KEY=...
 export AWS_REGION_NAME=...
 
-poetry run cover-agent-full-repo \
+coveragent-full-repo \
   --project-language="python" \
   --project-root="<path_to_your_repo>" \
   --code-coverage-report-path="<path_to_your_repo>/coverage.xml" \
@@ -31,14 +29,9 @@ poetry run cover-agent-full-repo \
   --model=bedrock/anthropic.claude-3-5-sonnet-20241022-v2:0
 ```
 
-Alternatively, if you dont want to use `poetry`, replace:
+If you installed coveragent into a virtual environment that isn't active, run the module directly instead:
 
-`poetry run cover-agent-full-repo`
-
-with:
-
-`python ./venv/lib/python3.10/site-packages/coverage_ai/main_full_repo.py`
-(Give the path to your actual installation)
+`python -m coveragent.main_full_repo`
 
 Notes:
   - You can use other models, like 'gpt-4o' or 'o1-mini', but recommended to use 'sonnet-3.5' as this is currently the best code model in the world, and extending tests is a complex code task.

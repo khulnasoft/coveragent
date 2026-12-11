@@ -1,12 +1,12 @@
 ## Contributing
 
-This document outlines the guidelines and best practices for contributing to the `coverage-ai` repository.
+This document outlines the guidelines and best practices for contributing to the `coveragent` repository.
 
 Thanks for taking the time to contribute!
 
 When contributing to this repository, please first discuss the change you wish to make via an issue, email, or any other communication method with the repository maintainers before proceeding. Some issues may already be in progress, so make sure the issue you want to work on is not already assigned or being handled.
 
-If you're new, we encourage you to take a look at issues tagged with "[good first issue](https://github.com/khulnasoft/coverage-ai/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)".
+If you're new, we encourage you to take a look at issues tagged with "[good first issue](https://github.com/khulnasoft/coveragent/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22)".
 
 ### Table of Contents
 * [Start With the Repository](#start-with-the-repository)
@@ -19,16 +19,16 @@ If you're new, we encourage you to take a look at issues tagged with "[good firs
 
 ### Start With the Repository
 
-1. Create a personal fork of the `coverage-ai` project using the GitHub UI.
+1. Create a personal fork of the `coveragent` project using the GitHub UI.
 
 2. Execute these steps with the forked code:
 
 ```bash
 # Clone your fork to your local file system
-git clone git@github.com:<your_github_login>/coverage-ai.git
+git clone git@github.com:<your_github_login>/coveragent.git
 
-# Add the original `coverage-ai` repository as the upstream remote
-git remote add upstream git@github.com:khulnasoft/coverage-ai.git
+# Add the original `coveragent` repository as the upstream remote
+git remote add upstream git@github.com:khulnasoft/coveragent.git
 
 # Check out the `main` branch
 git checkout main
@@ -88,16 +88,14 @@ For a better code review experience, provide a full description of what was done
 Pull requests should be merged as **a single commit**. Use the “Squash and merge” option in the GitHub UI to do this.
 
 ### Versioning
-Before merging to main make sure to manually increment the version number in `coverage_ai/version.txt` at the root of the repository.
+Before merging to main make sure to manually increment the version number in `src/coveragent/version.txt` at the root of the repository.
 
 ### Running Tests
-Set up your development environment by running the `poetry install` command as you did above. 
-
-Note: for older versions of Poetry you may need to include the `--dev` option to install Dev dependencies.
+Set up your development environment by running the `uv sync --dev` command as you did above.
 
 After setting up your environment run the following command:
 ```shell
-poetry run pytest --junitxml=testLog.xml --cov=templated_tests --cov=coverage_ai --cov-report=xml --cov-report=term --log-cli-level=INFO
+make test
 ```
 This will also generate all logs and output reports that are generated in `.github/workflows/ci_pipeline.yml`.
 
@@ -105,29 +103,24 @@ This will also generate all logs and output reports that are generated in `.gith
 
 #### Prerequisites
 - Python 3.x
-- Poetry
+- UV
 
 #### Steps
 1. If not already done, install the dependencies
 ```shell
-poetry install
+uv sync --dev
 ```
 
-2. Let Poetry manage / create the environment
+2. Run the app
 ```shell
-poetry shell
-```
-
-3. Run the app
-```shell
-poetry run cover-agent \
+uv run coveragent \
  --source-file-path <path_to_source_file> \
  [other_options...]
 ```
 
-Notice that you're prepending `poetry run` to your `cover-agent` command. Replace `<path_to_your_source_file>` with the
+Notice that you're prepending `uv run` to your `coveragent` command. Replace `<path_to_your_source_file>` with the
 actual path to your source file. Add any other necessary options as described in
 the [Running the Code](#running-the-code) section.
 
 ### Building the binary locally
-You can build the binary locally simply by invoking the `make installer` command. This will run PyInstaller locally on your machine. Ensure that you have set up the poetry project first (i.e. running `poetry install`).
+You can build the binary locally simply by invoking the `make installer` command. This will run PyInstaller locally on your machine. Ensure that you have set up the project dependencies first (i.e. running `uv sync --dev`).

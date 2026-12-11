@@ -17,6 +17,6 @@
     "supertest": "^6.3.3"
   },
   "keywords": ["docker", "demo", "web", "container"],
-  "author": "Coverage AI",
+  "author": "CoverAgent",
   "license": "MIT"
 }

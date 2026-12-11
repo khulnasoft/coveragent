@@ -8,11 +8,10 @@ import os
 
 from dotenv import load_dotenv
 
-from coverage_ai.custom_logger import CustomLogger
-from coverage_ai.settings.config_loader import get_settings
+from coveragent.custom_logger import CustomLogger
+from coveragent.settings.config_loader import get_settings
 from tests_integration.run_test_with_docker import run_test
 from tests_integration.scenarios import TESTS
-
 
 load_dotenv()
 logger = CustomLogger.get_logger(__name__)

@@ -84,6 +84,6 @@ module_init(hello_init);
 module_exit(hello_exit);
 
 MODULE_LICENSE("GPL");
-MODULE_AUTHOR("Coverage AI");
+MODULE_AUTHOR("CoverAgent");
 MODULE_DESCRIPTION("A simple kernel module for testing");
 MODULE_VERSION("0.1");

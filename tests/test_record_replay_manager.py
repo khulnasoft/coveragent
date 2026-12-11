@@ -6,7 +6,7 @@ from unittest.mock import Mock, mock_open, patch
 import pytest
 import yaml
 
-from coverage_ai.record_replay_manager import RecordReplayManager
+from coveragent.record_replay_manager import RecordReplayManager
 
 
 class TestFileHandling:

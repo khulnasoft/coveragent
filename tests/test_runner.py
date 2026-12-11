@@ -1,6 +1,6 @@
 import pytest
 
-from coverage_ai.runner import Runner
+from coveragent.runner import Runner
 
 
 class TestRunner:

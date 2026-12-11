@@ -15,28 +15,33 @@ jobs:
       with:
         python-version: '3.12'
     
-    # Step to cache Poetry dependencies
-    - name: Cache Poetry dependencies
+    # Step to cache UV dependencies
+    - name: Cache UV dependencies
       uses: actions/cache@v4
       with:
         path: |
-          ~/.cache/pypoetry
-          ~/.cache/pip
-        key: ${{ runner.os }}-poetry-${{ hashFiles('**/poetry.lock') }}
+          ~/.cache/uv
+        key: ${{ runner.os }}-uv-${{ hashFiles('**/uv.lock') }}
         restore-keys: |
-          ${{ runner.os }}-poetry-
+          ${{ runner.os }}-uv-
+
+    - name: Install UV
+      uses: astral-sh/setup-uv@v3
+      with:
+        version: "latest"
 
     - name: Install Dependencies
       run: |
         make setup-installer
-        poetry install
+        uv sync --dev
+        uv pip install -e .
     - name: Build Executable
       run: make installer
     - name: Upload Executable
       uses: actions/upload-artifact@v4
       with:
-        name: cover-agent
-        path: dist/cover-agent*
+        name: coveragent
+        path: dist/coveragent*
 
   run-integration-tests:
     needs: build-executable
@@ -57,14 +62,14 @@ jobs:
     - name: Download artifact
       uses: actions/download-artifact@v4
       with:
-        name: cover-agent
+        name: coveragent
         path: dist/
 
     # Step 3: Run integration tests
     - name: Run integration tests
       run: |
-        # Set permissions for dist/cover-agent
-        chmod +x dist/cover-agent
+        # Set permissions for dist/coveragent
+        chmod +x dist/coveragent
 
         # Install bash
         apk add --no-cache bash

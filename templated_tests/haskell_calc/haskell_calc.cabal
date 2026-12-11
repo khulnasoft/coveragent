@@ -6,9 +6,9 @@ description:   Please see the README on GitHub at <https://github.com/githubuser
 category:      CLI
 homepage:      https://github.com/githubuser/haskell_calc#readme
 bug-reports:   https://github.com/githubuser/haskell_calc/issues
-author:        Coverage AI
+author:        CoverAgent
 maintainer:    example@example.com
-copyright:     2023 Coverage AI
+copyright:     2023 CoverAgent
 license:       BSD-3-Clause
 license-file:  LICENSE
 build-type:    Simple

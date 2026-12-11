@@ -1,5 +1,5 @@
 # Top Level Sequence Diagram
-Cover Agent consists of many classes but the fundamental flow lives within the CoverAgent and UnitTestGenerator classes. The following is a sequence diagram (written in [Mermaid](https://mermaid.js.org/syntax/sequenceDiagram.html)) depicting the flow of how Cover Agent works and interacts with a Large Language Model.
+CoverAgent consists of many classes but the fundamental flow lives within the CoverAgent and UnitTestGenerator classes. The following is a sequence diagram (written in [Mermaid](https://mermaid.js.org/syntax/sequenceDiagram.html)) depicting the flow of how CoverAgent works and interacts with a Large Language Model.
 
 ```mermaid
 sequenceDiagram
@@ -16,7 +16,7 @@ sequenceDiagram
     participant RG as ReportGenerator
 
     %% 1. User runs the CLI
-    U->>M: python coverage_ai/main.py [args]
+    U->>M: python src/coveragent/main.py [args]
     M->>CA: parse_args() <br/> → new CoverAgent(args)
 
     %% 2. CoverAgent initialization

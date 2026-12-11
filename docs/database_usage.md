@@ -1,4 +1,4 @@
-# Using a Test Database with Cover Agent
+# Using a Test Database with CoverAgent
 Note: This feature is still in beta
 
 ## Requirements
@@ -10,9 +10,9 @@ touch run_tests.db
 ```
 
 ## Running with an external DB
-You can run Cover Agent using the `--log-db-path` option. For example:
+You can run CoverAgent using the `--log-db-path` option. For example:
 ```
-cover-agent \
+coveragent \
   --source-file-path "templated_tests/python_fastapi/app.py" \
   --test-file-path "templated_tests/python_fastapi/test_app.py" \
   --code-coverage-report-path "templated_tests/python_fastapi/coverage.xml" \
@@ -25,7 +25,7 @@ cover-agent \
   --log-db-path "run_tests.db"
 ```
 
-Cover Agent will create a table called `unit_test_generation_attempts` within the database.
+CoverAgent will create a table called `unit_test_generation_attempts` within the database.
 
 ## Integration Tests
 You can run the integration test suite and pass in the local `.db` to each Docker container with the following (example) command at the root of this repository:

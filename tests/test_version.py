@@ -5,12 +5,11 @@ from unittest.mock import mock_open, patch
 import pytest
 
 # Import the get_version function from version.py
-from coverage_ai.version import get_version
-
+from coveragent.version import get_version
 
 # File location of version file is one directory up from this file's location. Use os.path to find this
 VERSION_FILE_LOCATION = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "coverage_ai/version.txt"
+    os.path.dirname(os.path.abspath(__file__)), "../src/coveragent/version.txt"
 )
 
 
@@ -41,7 +40,7 @@ class TestGetVersion:
         """
         assert get_version() == ""
 
-    @patch("coverage_ai.version.sys")
+    @patch("coveragent.version.sys")
     @patch("builtins.open", new_callable=mock_open, read_data="1.2.3")
     def test_get_version_frozen_application(self, mock_open, mock_sys):
         """

@@ -1,31 +1,29 @@
 import os
 import sys
 
-
 # Add the parent directory to the sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from coverage_ai.coverage_ai import CoverAgent
-
+from coveragent.coveragent import CoverAgent
 
 # List of source/test files to iterate over:
 SOURCE_TEST_FILE_LIST = [
-    # ["coverage_ai/agent_completion_abc.py", "tests/test_agent_completion_abc.py"],
-    # ["coverage_ai/ai_caller.py", "tests/test_ai_caller.py"],
-    # ["coverage_ai/coverage_ai.py", "tests/test_coverage_ai.py"],
-    ["coverage_ai/coverage_processor.py", "tests/test_coverage_processor.py"],
-    # ["coverage_ai/custom_logger.py", ""],
-    # ["coverage_ai/default_agent_completion.py", "tests/test_default_agent_completion.py"],
-    # ["coverage_ai/file_preprocessor.py", "tests/test_file_preprocessor.py"],
-    # ["coverage_ai/main.py", "tests/test_main.py"],
-    # ["coverage_ai/report_generator.py", "tests/test_report_generator.py"],
-    # ["coverage_ai/runner.py", "tests/test_runner.py"],
-    # ["coverage_ai/settings/config_loader.py", ""],
-    # ["coverage_ai/unit_test_db.py", "tests/test_unit_test_db.py"],
-    ["coverage_ai/unit_test_generator.py", "tests/test_unit_test_generator.py"],
-    ["coverage_ai/unit_test_validator.py", "tests/test_unit_test_validator.py"],
-    # ["coverage_ai/utils.py", "tests/test_load_yaml.py"],
-    # ["coverage_ai/version.py", "tests/test_version.py"],
+    # ["src/coveragent/agent_completion_abc.py", "tests/test_agent_completion_abc.py"],
+    # ["src/coveragent/ai_caller.py", "tests/test_ai_caller.py"],
+    # ["src/coveragent/coveragent.py", "tests/test_coveragent.py"],
+    ["src/coveragent/coverage_processor.py", "tests/test_coverage_processor.py"],
+    # ["src/coveragent/custom_logger.py", ""],
+    # ["src/coveragent/default_agent_completion.py", "tests/test_default_agent_completion.py"],
+    # ["src/coveragent/file_preprocessor.py", "tests/test_file_preprocessor.py"],
+    # ["src/coveragent/main.py", "tests/test_main.py"],
+    # ["src/coveragent/report_generator.py", "tests/test_report_generator.py"],
+    # ["src/coveragent/runner.py", "tests/test_runner.py"],
+    # ["src/coveragent/settings/config_loader.py", ""],
+    # ["src/coveragent/unit_test_db.py", "tests/test_unit_test_db.py"],
+    ["src/coveragent/unit_test_generator.py", "tests/test_unit_test_generator.py"],
+    ["src/coveragent/unit_test_validator.py", "tests/test_unit_test_validator.py"],
+    # ["src/coveragent/utils.py", "tests/test_load_yaml.py"],
+    # ["src/coveragent/version.py", "tests/test_version.py"],
 ]
 
 
@@ -35,7 +33,7 @@ class Args:
         self.test_file_path = test_file_path
         self.test_file_output_path = ""
         self.code_coverage_report_path = "coverage.xml"
-        self.test_command = "uv run pytest --cov=coverage_ai --cov-report=xml --timeout=30 --disable-warnings"
+        self.test_command = "uv run pytest --cov=coveragent --cov-report=xml --timeout=30 --disable-warnings"
         self.test_command_dir = os.getcwd()
         self.included_files = None
         self.coverage_type = "cobertura"
@@ -61,7 +59,7 @@ class Args:
 
 
 if __name__ == "__main__":
-    # Iterate through list of source and test files to run Cover Agent
+    # Iterate through list of source and test files to run CoverAgent
     for source_file, test_file in SOURCE_TEST_FILE_LIST:
         # Print a banner for the current source file
         banner = f"Testing source file: {source_file}"

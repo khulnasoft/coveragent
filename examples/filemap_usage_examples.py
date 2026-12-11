@@ -9,16 +9,16 @@ import tempfile
 from pathlib import Path
 
 # Import FileMap (adjust the import path as needed)
-from coverage_ai.lsp_logic.file_map.file_map import FileMap
+from coveragent.lsp_logic.file_map.file_map import FileMap
 
 
 def create_sample_files():
     """Create sample code files in various languages for demonstration"""
-    
+
     samples = {}
-    
+
     # Python sample
-    samples['python'] = '''
+    samples["python"] = '''
 import requests
 from typing import List, Dict
 
@@ -62,7 +62,7 @@ if __name__ == "__main__":
 '''.strip()
 
     # JavaScript sample
-    samples['javascript'] = '''
+    samples["javascript"] = """
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -122,10 +122,10 @@ const UserList = () => {
 };
 
 export default UserList;
-'''.strip()
+""".strip()
 
     # Rust sample
-    samples['rust'] = '''
+    samples["rust"] = """
 use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 
@@ -185,10 +185,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     
     Ok(())
 }
-'''.strip()
+""".strip()
 
     # Swift sample
-    samples['swift'] = '''
+    samples["swift"] = """
 import Foundation
 
 struct User: Codable, Identifiable {
@@ -271,10 +271,10 @@ struct UserListView: View {
         }
     }
 }
-'''.strip()
+""".strip()
 
     # Go sample
-    samples['go'] = '''
+    samples["go"] = """
 package main
 
 import (
@@ -356,44 +356,44 @@ func main() {
         fmt.Printf("- %s: %s\\n", user.Name, user.Email)
     }
 }
-'''.strip()
+""".strip()
 
     return samples
 
 
 def demonstrate_filemap_usage():
     """Demonstrate FileMap usage with various languages"""
-    
+
     print("🚀 FileMap Usage Examples")
     print("=" * 50)
-    
+
     # Create sample files
     samples = create_sample_files()
-    
+
     # Create temporary directory for sample files
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_path = Path(temp_dir)
-        
+
         for language, code in samples.items():
             # Create file with appropriate extension
             extensions = {
-                'python': '.py',
-                'javascript': '.js',
-                'rust': '.rs',
-                'swift': '.swift',
-                'go': '.go'
+                "python": ".py",
+                "javascript": ".js",
+                "rust": ".rs",
+                "swift": ".swift",
+                "go": ".go",
             }
-            
+
             filename = f"sample{extensions[language]}"
             filepath = temp_path / filename
-            
+
             # Write sample code to file
-            with open(filepath, 'w') as f:
+            with open(filepath, "w") as f:
                 f.write(code)
-            
+
             print(f"\n📁 Analyzing {language.upper()} file: {filename}")
             print("-" * 40)
-            
+
             try:
                 # Create FileMap instance
                 filemap = FileMap(
@@ -401,56 +401,56 @@ def demonstrate_filemap_usage():
                     parent_context=True,
                     child_context=False,
                     header_max=5,
-                    margin=2
+                    margin=2,
                 )
-                
+
                 # Get summary
                 summary = filemap.summarize()
-                
+
                 if summary.strip():
                     print(summary)
                 else:
                     print("No definitions found or analysis failed")
-                    
+
             except Exception as e:
                 print(f"Error analyzing {language} file: {e}")
-    
+
     print(f"\n✅ FileMap demonstration completed!")
 
 
 def demonstrate_batch_analysis():
     """Demonstrate batch analysis of multiple files"""
-    
+
     print("\n🔄 Batch Analysis Example")
     print("=" * 30)
-    
+
     samples = create_sample_files()
-    
+
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_path = Path(temp_dir)
         filemaps = {}
-        
+
         # Create all sample files
         for language, code in samples.items():
             extensions = {
-                'python': '.py',
-                'javascript': '.js',
-                'rust': '.rs',
-                'swift': '.swift',
-                'go': '.go'
+                "python": ".py",
+                "javascript": ".js",
+                "rust": ".rs",
+                "swift": ".swift",
+                "go": ".go",
             }
-            
+
             filename = f"sample{extensions[language]}"
             filepath = temp_path / filename
-            
-            with open(filepath, 'w') as f:
+
+            with open(filepath, "w") as f:
                 f.write(code)
-            
+
             try:
                 filemaps[language] = FileMap(str(filepath))
             except Exception as e:
                 print(f"Failed to create FileMap for {language}: {e}")
-        
+
         # Analyze all files
         total_definitions = 0
         for language, filemap in filemaps.items():
@@ -459,36 +459,43 @@ def demonstrate_batch_analysis():
                 if summary.strip():
                     print(f"\n{language.upper()}:")
                     # Count lines with definitions (simplified)
-                    lines = summary.split('\n')
-                    def_lines = [line for line in lines if 'def' in line.lower() or line.strip().startswith(('class', 'struct', 'func', 'function'))]
+                    lines = summary.split("\n")
+                    def_lines = [
+                        line
+                        for line in lines
+                        if "def" in line.lower()
+                        or line.strip().startswith(
+                            ("class", "struct", "func", "function")
+                        )
+                    ]
                     total_definitions += len(def_lines)
                     print(f"  Definitions found: {len(def_lines)}")
             except Exception as e:
                 print(f"Error analyzing {language}: {e}")
-        
+
         print(f"\n📊 Total definitions across all languages: {total_definitions}")
 
 
 def demonstrate_error_handling():
     """Demonstrate error handling with unsupported files"""
-    
+
     print("\n⚠️  Error Handling Examples")
     print("=" * 35)
-    
+
     with tempfile.TemporaryDirectory() as temp_dir:
         temp_path = Path(temp_dir)
-        
+
         # Test with unsupported file type
         unsupported_file = temp_path / "sample.xyz"
         unsupported_file.write_text("This is not a supported file type")
-        
+
         try:
             filemap = FileMap(str(unsupported_file))
             summary = filemap.summarize()
             print(f"Unsupported file result: '{summary.strip()}'")
         except Exception as e:
             print(f"Expected error for unsupported file: {e}")
-        
+
         # Test with non-existent file
         try:
             filemap = FileMap("/non/existent/file.py")
@@ -502,6 +509,8 @@ if __name__ == "__main__":
     demonstrate_filemap_usage()
     demonstrate_batch_analysis()
     demonstrate_error_handling()
-    
+
     print(f"\n🎉 All FileMap examples completed successfully!")
-    print(f"💡 Check the output above to see how FileMap analyzes different programming languages.")
+    print(
+        f"💡 Check the output above to see how FileMap analyzes different programming languages."
+    )

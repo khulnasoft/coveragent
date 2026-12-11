@@ -1,90 +1,63 @@
 # UV Migration Guide
 
-This guide covers migrating from Poetry to UV for the cover-agent project.
+This guide covers the migration from Poetry to UV for the coveragent project.
 
 ## Overview
 
 UV is a modern, ultra-fast Python package installer that provides significant performance improvements over Poetry.
 
-## Migration Steps
+## Configuration
 
-### 1. Update pyproject.toml
-
-The build system has been updated from Poetry to Hatchling with UV support:
+The project uses a standard src-layout with setuptools as the build backend:
 
 ```toml
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
-[tool.uv]
-# UV-specific configuration for optimized dependency management
-dev-dependencies = [
-    "pytest>=8.4.2",
-    "pytest-cov>=7.0.0",
-    "pytest-asyncio>=0.23.8",
-    "pytest-timeout>=2.3.1",
-    "fastapi>=0.111.1",
-]
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["coveragent*"]
 ```
 
-### 2. Update Development Commands
+Development dependencies live in the standard `[dependency-groups]` table (the `dev` group). `uv.lock` is generated locally by `uv sync` and is gitignored.
 
-Replace Poetry commands with UV equivalents:
+## Commands
 
 | Poetry Command | UV Command | Description |
 |---------------|------------|-------------|
-| `poetry install` | `uv sync` | Install dependencies |
-| `poetry run pytest` | `uv run pytest` | Run tests |
+| `poetry install` | `uv sync --dev` | Install dependencies |
+| `poetry run pytest` | `uv run pytest` (or `make test`) | Run tests |
 | `poetry run` | `uv run` | Run any command |
 | `poetry build` | `uv build` | Build package |
+| `poetry shell` | `uv run <cmd>` or `source .venv/bin/activate` | Run in the project environment |
 
-### 3. Update CI/CD Workflows
+## CI/CD
 
-GitHub Actions workflows updated to use UV:
+GitHub Actions workflows use UV:
 
-- **Setup**: Uses `astral-sh/setup-uv@v3` action
-- **Caching**: Caches `~/.cache/uv` instead of Poetry cache
+- **Setup**: `astral-sh/setup-uv@v3` action
+- **Caching**: `~/.cache/uv` keyed on `uv.lock`
 - **Installation**: `uv sync --dev` and `uv pip install -e .`
-- **Testing**: `uv run pytest` instead of `poetry run pytest`
-
-### 4. Update Documentation
-
-All usage examples updated to show UV commands instead of Poetry.
-
-## Benefits
-
-- **10-100x faster** dependency resolution
-- **Better caching** with UV's optimized cache
-- **Simpler dependency management** with fewer lock conflicts
-- **Better cross-platform compatibility**
+- **Testing**: `make test` (which runs `uv run pytest`)
 
 ## Verification
-
-Test the migration:
 
 ```bash
 # Install UV
 pip install uv
 
-# Test UV commands
+# Sync dependencies and run the test suite
 uv sync --dev
-uv run pytest --cov=coverage_ai --cov-report=xml
+make test
 ```
 
 ## Rollback Plan
 
-If issues arise, rollback by:
-
-1. Reverting `[build-system]` to Poetry:
-```toml
-[build-system]
-requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.build_meta"
-```
-
-2. Restoring Poetry commands in workflows
-3. Removing `[tool.uv]` section
+If issues arise, rollback by reverting the `[build-system]`/`[project]` tables to Poetry, restoring Poetry commands in workflows and docs, and removing `uv.lock`.
 
 ## Support
 

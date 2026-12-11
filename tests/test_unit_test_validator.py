@@ -6,10 +6,10 @@ from unittest.mock import MagicMock, mock_open, patch
 
 import pytest
 
-from coverage_ai.coverage_processor import CoverageProcessor
-from coverage_ai.runner import Runner
-from coverage_ai.settings.config_schema import CoverageType
-from coverage_ai.unit_test_validator import UnitTestValidator
+from coveragent.coverage_processor import CoverageProcessor
+from coveragent.runner import Runner
+from coveragent.settings.config_schema import CoverageType
+from coveragent.unit_test_validator import UnitTestValidator
 
 
 class TestUnitValidator:
@@ -198,9 +198,9 @@ class TestUnitValidator:
                 fail_details["test_file_name"]
                 == mock_agent_completion_call_args["test_file_name"]
             )
-            assert os.path.basename(fail_details["source_file_name"]) == os.path.basename(
-                mock_agent_completion_call_args["source_file_name"]
-            )
+            assert os.path.basename(
+                fail_details["source_file_name"]
+            ) == os.path.basename(mock_agent_completion_call_args["source_file_name"])
             assert (
                 fail_details["source_file"]
                 == mock_agent_completion_call_args["source_file"]
@@ -538,7 +538,7 @@ class TestUnitValidator:
                 use_report_coverage_feature_flag=False,
             )
             with patch(
-                "coverage_ai.unit_test_validator.diff_cover_main"
+                "coveragent.unit_test_validator.diff_cover_main"
             ) as mock_diff_cover_main:
                 generator.generate_diff_coverage_report()
                 mock_diff_cover_main.assert_called_once_with(
@@ -590,7 +590,7 @@ class TestUnitValidator:
             )
             with (
                 patch(
-                    "coverage_ai.unit_test_validator.diff_cover_main",
+                    "coveragent.unit_test_validator.diff_cover_main",
                     side_effect=Exception("Mock exception"),
                 ),
                 patch.object(generator.logger, "error") as mock_logger_error,

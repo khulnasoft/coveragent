@@ -2,13 +2,12 @@ import os
 
 import pytest
 
-from coverage_ai.unit_test_db import (
+from coveragent.unit_test_db import (
     UnitTestDB,
     UnitTestGenerationAttempt,
     dump_to_report,
     dump_to_report_cli,
 )
-
 
 DB_NAME = "unit_test_runs.db"
 DATABASE_URL = f"sqlite:///{DB_NAME}"

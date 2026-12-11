@@ -89,7 +89,7 @@ Coverage reports will be generated in `build/reports/jacoco/test/html/index.html
 
 ```
 kotlin_spring/
-├── src/main/kotlin/com/coverageai/kotlinspring/
+├── src/main/kotlin/com/coveragent/kotlinspring/
 │   ├── controller/
 │   │   └── CalculatorController.kt
 │   ├── service/
@@ -99,7 +99,7 @@ kotlin_spring/
 │   │   ├── CalculateResponse.kt
 │   │   └── HealthResponse.kt
 │   └── KotlinSpringApplication.kt
-├── src/test/kotlin/com/coverageai/kotlinspring/
+├── src/test/kotlin/com/coveragent/kotlinspring/
 │   ├── controller/
 │   │   └── CalculatorControllerTest.kt
 │   └── service/

@@ -1,9 +1,9 @@
 [project]
-name = "cover-agent"
-version = "0.0.0" # Placeholder. Will be replaced by dynamic versioning.
-description = "Cover Agent Tool"
+name = "coveragent"
+version = "1.0.0" # Placeholder. Will be replaced by dynamic versioning.
+description = "Code Coverage Agent Tool"
 authors = [
-    { name = "KhulnaSoft", email = "tal.r@khulnasoft.com" }
+    { name = "KhulnaSoft", email = "info@khulnasoft.com" }
 ]
 license = { text = "Apache-2.0" }
 readme = "README.md"
@@ -34,6 +34,8 @@ dependencies = [
     "fuzzywuzzy>=0.18.0",
     "python-levenshtein>=0.27.1",
     "defusedxml>=0.7.1",
+    "rich>=13",
+    "inquirerpy>=0.3.4",
 ]
 
 [project.optional-dependencies]
@@ -48,13 +50,35 @@ dev = [
 ]
 
 [project.scripts]
-cover-agent = "coverage_ai.main:main"
-cover-agent-full-repo = "coverage_ai.main_full_repo:main"
-generate-report = "coverage_ai.UnitTestDB:dump_to_report_cli"
+coveragent = "coveragent.main:main"
+coveragent-full-repo = "coveragent.main_full_repo:main"
+generate-report = "coveragent.unit_test_db:dump_to_report_cli"
 
 # Define where your Python package(s) are
 [tool.setuptools]
 package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["coveragent*"]
+
+[tool.setuptools.package-data]
+"coveragent" = ["version.txt"]
+"coveragent.lsp_logic.file_map" = ["Acknowledgment.md"]
+"coveragent.lsp_logic.file_map.queries" = ["*.scm"]
+"coveragent.lsp_logic.multilspy" = ["Acknowledgment.md"]
+"coveragent.lsp_logic.multilspy.language_servers.jedi_language_server" = ["*.json"]
+"coveragent.settings" = ["*.toml", "README.md"]
+
+[tool.coverage.run]
+omit = [
+    "src/coveragent/lsp_logic/ContextHelper.py",
+    "src/coveragent/lsp_logic/file_map/file_map.py",
+    "src/coveragent/lsp_logic/file_map/query_manager.py",
+    "src/coveragent/lsp_logic/multilspy/*",
+    "src/coveragent/lsp_logic/scripts/*",
+    "src/coveragent/lsp_logic/utils/*",
+]
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
@@ -64,4 +88,12 @@ build-backend = "setuptools.build_meta"
 dev = [
     "pytest>=8.4.2",
     "pytest-cov>=7.0.0",
+    "pytest-mock>=3.14.0",
+    "pytest-asyncio>=0.23.8",
+    "pytest-timeout>=2.3.1",
+    "rich>=13",
+    "pyinstaller>=6.22.3",
+    "wandb>=0.26.1",
+    "tree-sitter>=0.23.2",
+    "diff-cover>=10.0.0",
 ]

@@ -23,7 +23,7 @@ fn divide(a: f64, b: f64) -> Result<f64, String> {
 fn main() {
     let matches = Command::new("Rust Calculator")
         .version("1.0")
-        .author("Coverage AI")
+        .author("CoverAgent")
         .about("A simple command-line calculator written in Rust")
         .arg(Arg::new("operation")
             .help("Operation to perform")

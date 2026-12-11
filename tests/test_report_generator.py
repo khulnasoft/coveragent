@@ -1,6 +1,6 @@
 import pytest
 
-from coverage_ai.report_generator import ReportGenerator
+from coveragent.report_generator import ReportGenerator
 
 
 class TestReportGeneration:

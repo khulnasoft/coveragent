@@ -7,7 +7,7 @@ plugins {
     jacoco
 }
 
-group = "com.coverageai"
+group = "com.coveragent"
 version = "0.0.1-SNAPSHOT"
 java.sourceCompatibility = JavaVersion.VERSION_17
 

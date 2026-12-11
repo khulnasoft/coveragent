@@ -41,7 +41,7 @@ fi
 
 # C Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/c_cli:latest" \
+  --docker-image "khulnasoft/c_cli:latest" \
   --source-file-path "calc.c" \
   --test-file-path "test_calc.c" \
   --code-coverage-report-path "coverage_filtered.info" \
@@ -55,7 +55,7 @@ sh tests_integration/test_with_docker.sh \
 
 # C++ Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/cpp_cli:latest" \
+  --docker-image "khulnasoft/cpp_cli:latest" \
   --source-file-path "calculator.cpp" \
   --test-file-path "test_calculator.cpp" \
   --code-coverage-report-path "coverage.xml" \
@@ -67,7 +67,7 @@ sh tests_integration/test_with_docker.sh \
 
 # C# Calculator Web Service
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/csharp_webservice:latest" \
+  --docker-image "khulnasoft/csharp_webservice:latest" \
   --source-file-path "CalculatorApi/CalculatorController.cs" \
   --test-file-path "CalculatorApi.Tests/CalculatorControllerTests.cs" \
   --code-coverage-report-path "CalculatorApi.Tests/TestResults/coverage.cobertura.xml" \
@@ -80,7 +80,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Go Webservice Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/go_webservice:latest" \
+  --docker-image "khulnasoft/go_webservice:latest" \
   --source-file-path "app.go" \
   --test-file-path "app_test.go" \
   --test-command "go test -coverprofile=coverage.out && gocov convert coverage.out | gocov-xml > coverage.xml" \
@@ -91,7 +91,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Java Gradle example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/java_gradle:latest" \
+  --docker-image "khulnasoft/java_gradle:latest" \
   --source-file-path "src/main/java/com/davidparry/cover/SimpleMathOperations.java" \
   --test-file-path "src/test/groovy/com/davidparry/cover/SimpleMathOperationsSpec.groovy" \
   --test-command "./gradlew clean test jacocoTestReport" \
@@ -103,7 +103,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Java Spring Calculator example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/java_spring_calculator:latest" \
+  --docker-image "khulnasoft/java_spring_calculator:latest" \
   --source-file-path "src/main/java/com/example/calculator/controller/CalculatorController.java" \
   --test-file-path "src/test/java/com/example/calculator/controller/CalculatorControllerTest.java" \
   --test-command "mvn verify" \
@@ -115,7 +115,7 @@ sh tests_integration/test_with_docker.sh \
 
 # VanillaJS Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/js_vanilla:latest" \
+  --docker-image "khulnasoft/js_vanilla:latest" \
   --source-file-path "ui.js" \
   --test-file-path "ui.test.js" \
   --test-command "npm run test:coverage" \
@@ -126,7 +126,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Python FastAPI Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/python_fastapi:latest" \
+  --docker-image "khulnasoft/python_fastapi:latest" \
   --source-file-path "app.py" \
   --test-file-path "test_app.py" \
   --test-command "pytest --cov=. --cov-report=xml --cov-report=term" \
@@ -136,7 +136,7 @@ sh tests_integration/test_with_docker.sh \
 
 # React Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/react_calculator:latest" \
+  --docker-image "khulnasoft/react_calculator:latest" \
   --source-file-path "src/modules/Calculator.js" \
   --test-file-path "src/tests/Calculator.test.js" \
   --test-command "npm run test" \
@@ -148,7 +148,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Ruby Sinatra Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/ruby_sinatra:latest" \
+  --docker-image "khulnasoft/ruby_sinatra:latest" \
   --source-file-path "app.rb" \
   --test-file-path "test_app.rb" \
   --test-command "ruby test_app.rb" \
@@ -159,7 +159,7 @@ sh tests_integration/test_with_docker.sh \
 
 # TypeScript Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/typescript_calculator:latest" \
+  --docker-image "khulnasoft/typescript_calculator:latest" \
   --source-file-path "src/modules/Calculator.ts" \
   --test-file-path "tests/Calculator.test.ts" \
   --test-command "npm run test" \
@@ -170,7 +170,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Rust CLI Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/rust_cli:latest" \
+  --docker-image "khulnasoft/rust_cli:latest" \
   --source-file-path "src/main.rs" \
   --test-file-path "src/main.rs" \
   --test-command "cargo test" \
@@ -184,7 +184,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Svelte Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/svelte_calculator:latest" \
+  --docker-image "khulnasoft/svelte_calculator:latest" \
   --source-file-path "src/lib/components/Calculator.svelte" \
   --test-file-path "src/lib/utils/calculator.test.js" \
   --test-command "npm run test:coverage" \
@@ -197,7 +197,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Vue Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/vue_calculator:latest" \
+  --docker-image "khulnasoft/vue_calculator:latest" \
   --source-file-path "src/components/Calculator.vue" \
   --test-file-path "src/utils/calculator.test.js" \
   --test-command "npm run test:coverage" \
@@ -210,7 +210,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Flutter Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/flutter_calculator:latest" \
+  --docker-image "khulnasoft/flutter_calculator:latest" \
   --source-file-path "lib/calculator.dart" \
   --test-file-path "test/calculator_test.dart" \
   --test-command "flutter test --coverage" \
@@ -224,7 +224,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Haskell Calculator Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/haskell_calc:latest" \
+  --docker-image "khulnasoft/haskell_calc:latest" \
   --source-file-path "src/Lib.hs" \
   --test-file-path "test/LibSpec.hs" \
   --test-command "cabal test --test-show-details=direct" \
@@ -238,7 +238,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Python FastAPI ML Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/python_fastapi_ml:latest" \
+  --docker-image "khulnasoft/python_fastapi_ml:latest" \
   --source-file-path "app.py" \
   --test-file-path "test_app.py" \
   --test-command "pytest --cov=app --cov-report=xml --cov-report=term" \
@@ -251,7 +251,7 @@ sh tests_integration/test_with_docker.sh \
 
 # Docker Demo Example
 sh tests_integration/test_with_docker.sh \
-  --docker-image "embeddeddevops/docker_demo:latest" \
+  --docker-image "khulnasoft/docker_demo:latest" \
   --source-file-path "server.js" \
   --test-file-path "test/server.test.js" \
   --test-command "npm run test:coverage" \

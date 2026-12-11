@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-from coverage_ai.ai_caller_replay import AICallerReplay
+from coveragent.ai_caller_replay import AICallerReplay
 
 
 class TestAICallerReplay:
@@ -36,7 +36,7 @@ class TestAICallerReplay:
         """
         content = "Hello world"
 
-        with patch("coverage_ai.ai_caller_replay.time.sleep") as mock_sleep:
+        with patch("coveragent.ai_caller_replay.time.sleep") as mock_sleep:
             AICallerReplay.stream_recorded_llm_response(content)
 
             captured = capsys.readouterr()
@@ -60,13 +60,12 @@ class TestAICallerReplay:
         """
         content = "root:\n  child:\n    item"
 
-        with patch("coverage_ai.ai_caller_replay.time.sleep"):
+        with patch("coveragent.ai_caller_replay.time.sleep"):
             AICallerReplay.stream_recorded_llm_response(content)
 
             captured = capsys.readouterr()
             assert captured.out == "root: \n  child: \n    item \n"
 
-    @staticmethod
     @staticmethod
     def test_stream_recorded_llm_response_handles_multiple_empty_lines(capsys):
         """
@@ -82,10 +81,9 @@ class TestAICallerReplay:
             - The captured output matches the expected YAML content with preserved indentation
               and a trailing space and newline added to each line.
         """
-        """
         content = "line1\n\n\nline2"
 
-        with patch("coverage_ai.ai_caller_replay.time.sleep"):
+        with patch("coveragent.ai_caller_replay.time.sleep"):
             AICallerReplay.stream_recorded_llm_response(content)
 
             captured = capsys.readouterr()
@@ -107,16 +105,14 @@ class TestAICallerReplay:
             - The captured output matches the expected formatted content, preserving indentation
               and appending a trailing space and newline to each line.
         """
-        """
         content = "  indented\n    more\n      most  "
 
-        with patch("coverage_ai.ai_caller_replay.time.sleep"):
+        with patch("coveragent.ai_caller_replay.time.sleep"):
             AICallerReplay.stream_recorded_llm_response(content)
 
             captured = capsys.readouterr()
             assert captured.out == "  indented \n    more \n      most \n"
 
-    @staticmethod
     @staticmethod
     def test_stream_recorded_llm_response_handles_empty_input(capsys):
         """
@@ -133,7 +129,7 @@ class TestAICallerReplay:
         """
         content = ""
 
-        with patch("coverage_ai.ai_caller_replay.time.sleep"):
+        with patch("coveragent.ai_caller_replay.time.sleep"):
             AICallerReplay.stream_recorded_llm_response(content)
 
             captured = capsys.readouterr()
@@ -157,7 +153,7 @@ class TestAICallerReplay:
         """
         content = "word1   word2     word3"
 
-        with patch("coverage_ai.ai_caller_replay.time.sleep"):
+        with patch("coveragent.ai_caller_replay.time.sleep"):
             AICallerReplay.stream_recorded_llm_response(content)
 
             captured = capsys.readouterr()

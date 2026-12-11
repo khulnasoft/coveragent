@@ -69,11 +69,11 @@ fi
 # Build or pull the Docker image
 if [ -n "$DOCKERFILE" ]; then
   echo "Building the Docker image..."
-  docker build --platform linux/amd64 -t cover-agent-image -f "$DOCKERFILE" "$(dirname "$DOCKERFILE")"
+  docker build --platform linux/amd64 -t coveragent-image -f "$DOCKERFILE" "$(dirname "$DOCKERFILE")"
 else
   echo "Pulling the Docker image..."
   docker pull "$DOCKER_IMAGE"
-  docker tag "$DOCKER_IMAGE" cover-agent-image
+  docker tag "$DOCKER_IMAGE" coveragent-image
 fi
 
 if [ -n "$OPENAI_API_KEY" ]; then
@@ -91,7 +91,7 @@ fi
 
 # Start the container in detached mode with the environment variable if set
 echo "Starting the container..."
-CONTAINER_ID=$(sh -c "docker run -d $ARGS cover-agent-image tail -f /dev/null")
+CONTAINER_ID=$(sh -c "docker run -d $ARGS coveragent-image tail -f /dev/null")
 
 # Ensure the container started successfully
 if [ -z "$CONTAINER_ID" ]; then
@@ -99,13 +99,13 @@ if [ -z "$CONTAINER_ID" ]; then
   exit 1
 fi
 
-# Copy the cover-agent binary into the running container
-echo "Copying cover-agent binary into the container..."
-docker cp dist/cover-agent "$CONTAINER_ID":/usr/local/bin/cover-agent
+# Copy the coveragent binary into the running container
+echo "Copying coveragent binary into the container..."
+docker cp dist/coveragent "$CONTAINER_ID":/usr/local/bin/coveragent
 
-# Run the cover-agent command inside the running container
-echo "Running the cover-agent command..."
-COMMAND="/usr/local/bin/cover-agent \
+# Run the coveragent command inside the running container
+echo "Running the coveragent command..."
+COMMAND="/usr/local/bin/coveragent \
   --source-file-path \"$SOURCE_FILE_PATH\" \
   --test-file-path \"$TEST_FILE_PATH\" \
   --code-coverage-report-path \"$CODE_COVERAGE_REPORT_PATH\" \

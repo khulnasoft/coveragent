@@ -8,20 +8,20 @@
  <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://www.khulnasoft.com/wp-content/uploads/2025/02/KhulnasoftCover-Light.png" width="330">
   <source media="(prefers-color-scheme: light)" srcset="https://www.khulnasoft.com/wp-content/uploads/2025/02/KhulnasoftCover-Dark.png" width="330">
-  <img src="https://www.khulnasoft.com/images/cover-agent/cover-agent-light.png" alt="logo" width="330"> 
+  <img src="https://www.khulnasoft.com/images/coveragent/coveragent-light.png" alt="logo" width="330">
 
 </picture>
 <br/><br/>
 Khulnasoft Cover aims to help efficiently increase code coverage, by automatically generating qualified tests to extend code coverage. Khulnasoft Cover can run in your GitHub CI workflow or locally as a CLI tool.
 </div>
 
-[![GitHub license](https://img.shields.io/badge/License-AGPL_3.0-blue.svg)](https://github.com/khulnasoft/coverage-ai/blob/main/LICENSE)
+[![GitHub license](https://img.shields.io/badge/License-AGPL_3.0-blue.svg)](https://github.com/khulnasoft/coveragent/blob/main/LICENSE)
 [![Discord](https://badgen.net/badge/icon/discord?icon=discord&label&color=purple)](https://discord.gg/cYsvFJJbdM)
 [![Twitter](https://img.shields.io/twitter/follow/khulnasoft)](https://twitter.com/khulnasoft)
-    <a href="https://github.com/KhulnaSoft/cover-agent/commits/main">
-    <img alt="GitHub" src="https://img.shields.io/github/last-commit/khulnasoft/coverage-ai/main?style=for-the-badge" height="20">
+    <a href="https://github.com/khulnasoft/coveragent/commits/main">
+    <img alt="GitHub" src="https://img.shields.io/github/last-commit/khulnasoft/coveragent/main?style=for-the-badge" height="20">
     </a><br>
-    <a href="https://trendshift.io/repositories/10328" target="_blank"><img src="https://trendshift.io/api/badge/repositories/10328" alt="KhulnaSoft/cover-agent | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+    <a href="https://trendshift.io/repositories/10328" target="_blank"><img src="https://trendshift.io/api/badge/repositories/10328" alt="KhulnaSoft/coveragent | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 </div>
 
 ## Table of Contents
@@ -64,55 +64,35 @@ Before you begin, make sure you have the following:
 - `OPENAI_API_KEY` set in your environment variables, which is required for calling the OpenAI API.
 - Code Coverage tool: A Cobertura XML code coverage report is required for the tool to function correctly.
   - For example, in Python one could use `pytest-cov`. Add the `--cov-report=xml` option when running Pytest.
-  - Note: We are actively working on adding more coverage types but please feel free to open a PR and contribute to `coverage_ai/CoverageProcessor.py`
+  - Note: We are actively working on adding more coverage types but please feel free to open a PR and contribute to `src/coveragent/coverage_processor.py`
 
 If running directly from the repository you will also need:
 - Python installed on your system.
-- Poetry installed for managing Python package dependencies. Installation instructions for Poetry can be found at [https://python-poetry.org/docs/](https://python-poetry.org/docs/).
+- UV installed for managing Python package dependencies. Installation instructions for UV can be found at [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/).
 
 ### Development
 
 ### Setting up the development environment
 
-Option 1: Using UV (Recommended, Ultra-fast)
 ```bash
 # Install UV
 pip install uv
 
 # Clone and setup
-git clone https://github.com/KhulnaSoft/cover-agent.git
-cd cover-agent
+git clone https://github.com/khulnasoft/coveragent.git
+cd coveragent
 
 # Install dependencies
 uv sync --dev
 
 # Run tests
-uv run pytest --cov=coverage_ai --cov-report=xml --cov-report=term
+uv run pytest --cov=coveragent --cov-report=xml --cov-report=term
 
 # Run the agent
-uv run cover-agent --help
+uv run coveragent --help
 ```
 
-Option 2: Using Poetry (Legacy)
-```bash
-# Install Poetry
-pip install poetry
-
-# Clone and setup
-git clone https://github.com/KhulnaSoft/cover-agent.git
-cd cover-agent
-
-# Install dependencies
-poetry install
-
-# Run tests
-poetry run pytest --cov=coverage_ai --cov-report=xml --cov-report=term
-
-# Run the agent
-poetry run cover-agent --help
-```
-
-> **Note**: UV is 10-100x faster than Poetry for dependency installation and resolution. See [UV Migration Guide](docs/UV_MIGRATION_GUIDE.md) for details.
+> **Note**: See the [UV Migration Guide](docs/UV_MIGRATION_GUIDE.md) for details on the package manager used by this project.
 
 ### Standalone Runtime
 Khulnasoft Cover can be installed as a Python Pip package or run as a standalone executable.
@@ -120,22 +100,22 @@ Khulnasoft Cover can be installed as a Python Pip package or run as a standalone
 #### Python Pip
 To install the Python Pip package directly via GitHub run the following command:
 ```shell
-pip install git+https://github.com/khulnasoft/coverage-ai.git
+pip install git+https://github.com/khulnasoft/coveragent.git
 ```
 
 #### Binary
-The binary can be run without any Python environment installed on your system (e.g. within a Docker container that does not contain Python). You can download the release for your system by navigating to the project's [release page](https://github.com/khulnasoft/coverage-ai/releases).
+The binary can be run without any Python environment installed on your system (e.g. within a Docker container that does not contain Python). You can download the release for your system by navigating to the project's [release page](https://github.com/khulnasoft/coveragent/releases).
 
 ### Repository Setup
 Run the following command to install all the dependencies and run the project from source:
 ```shell
-poetry install
+uv sync --dev
 ```
 
 ### Running the Code
-After downloading the executable or installing the Pip package you can run the Cover Agent to generate and validate unit tests. Execute it from the command line by using the following command:
+After downloading the executable or installing the Pip package you can run the CoverAgent to generate and validate unit tests. Execute it from the command line by using the following command:
 ```shell
-cover-agent \
+coveragent \
   --source-file-path "<path_to_source_file>" \
   --test-file-path "<path_to_test_file>" \
   --project-root "<path_to_project_root>" \
@@ -148,14 +128,22 @@ cover-agent \
   --included-files "<optional_list_of_files_to_include>"
 ```
 
-You can use the example code below to try out the Cover Agent.
-(Note that the [usage_examples](docs/usage_examples.md) file provides more elaborate examples of how to use the Cover Agent)
+You can use the example code below to try out the CoverAgent.
+(Note that the [usage_examples](docs/usage_examples.md) file provides more elaborate examples of how to use the CoverAgent)
+
+#### Interactive mode
+
+Running `coveragent` with no arguments in a terminal (or passing `--interactive` / `-i`) launches an interactive prompt that walks you through the source file, test file, coverage report, test command, and optional advanced settings:
+
+```shell
+coveragent --interactive
+```
 
 #### Python
 
 Follow the steps in the README.md file located in the `templated_tests/python_fastapi/` directory to setup an environment, then return to the root of the repository, and run the following command to add tests to the **python fastapi** example:
 ```shell
-cover-agent \
+coveragent \
   --source-file-path "templated_tests/python_fastapi/app.py" \
   --test-file-path "templated_tests/python_fastapi/test_app.py" \
   --project-root "templated_tests/python_fastapi" \
@@ -176,7 +164,7 @@ go install github.com/AlekSi/gocov-xml@v1.1.0
 ```
 and then run the following command:
 ```shell
-cover-agent \
+coveragent \
   --source-file-path "app.go" \
   --test-file-path "app_test.go" \
   --code-coverage-report-path "coverage.xml" \
@@ -192,7 +180,7 @@ For an example using **java** `cd` into `templated_tests/java_gradle`, set up th
 To work with jacoco coverage reporting, follow the [README.md](templated_tests/java_gradle/README.md) Requirements section:
 and then run the following command:
 ```shell
-cover-agent \
+coveragent \
   --source-file-path="src/main/java/com/davidparry/cover/SimpleMathOperations.java" \
   --test-file-path="src/test/groovy/com/davidparry/cover/SimpleMathOperationsSpec.groovy" \
   --code-coverage-report-path="build/reports/jacoco/test/jacocoTestReport.csv" \
@@ -207,19 +195,19 @@ cover-agent \
 To save LLM service credits, a response recording mode is available. The starting point is a group hash, generated from the hashes of the source and test files used in each test run. If either file changes, the corresponding LLM responses should be re-recorded. 
 Run the following command to execute all tests with LLM response recording enabled:
 ```shell
-poetry run python tests_integration/run_test_all.py --record-mode
+uv run python tests_integration/run_test_all.py --record-mode
 ```
 
 If you run the same command without the `--record-mode` flag:
 ```shell
-poetry run python tests_integration/run_test_all.py
+uv run python tests_integration/run_test_all.py
 ```
 it will use the recorded responses to generate tests without calling the LLM if recordings are available. Otherwise, it will call the LLM to run the tests.
 
 You may also record LLM responses from a separate test run. Run a test as you normally would, and add the `--record-mode` flag to the command:
 ```shell
-poetry run python tests_integration/run_test_with_docker.py \
-  --docker-image "embeddeddevops/python_fastapi:latest" \
+uv run python tests_integration/run_test_with_docker.py \
+  --docker-image "khulnasoft/python_fastapi:latest" \
   --source-file-path "app.py" \
   --test-file-path "test_app.py" \
   --code-coverage-report-path "coverage.xml" \
@@ -267,14 +255,14 @@ If you set an environment variable `WANDB_API_KEY`, the prompts, responses, and 
 ### Using other LLMs
 This project uses LiteLLM to communicate with OpenAI and other hosted LLMs (supporting 100+ LLMs to date). To use a different model other than the OpenAI default you'll need to:
 1. Export any environment variables needed by the supported LLM [following the LiteLLM instructions](https://litellm.vercel.app/docs/proxy/quick_start#supported-llms).
-2. Call the name of the model using the `--model` option when calling Cover Agent.
+2. Call the name of the model using the `--model` option when calling CoverAgent.
 
 For example (as found in the [LiteLLM Quick Start guide](https://litellm.vercel.app/docs/proxy/quick_start#supported-llms)):
 ```shell
 export VERTEX_PROJECT="hardy-project"
 export VERTEX_LOCATION="us-west"
 
-cover-agent \
+coveragent \
   ...
   --model "vertex_ai/gemini-pro"
 ```
@@ -283,7 +271,7 @@ cover-agent \
 ```shell
 export OPENAI_API_KEY="<your api key>" # If <your-api-base> requires an API KEY, set this value.
 
-cover-agent \
+coveragent \
   ...
   --model "openai/<your model name>" \
   --api-base "<your-api-base>"
@@ -295,7 +283,7 @@ export AZURE_API_BASE="<your api base>" # azure api base
 export AZURE_API_VERSION="<your api version>" # azure api version (optional)
 export AZURE_API_KEY="<your api key>" # azure api key
 
-cover-agent \
+coveragent \
   ...
   --model "azure/<your deployment name>"
 ```
@@ -306,8 +294,8 @@ See [Contributing](CONTRIBUTING.md) for more information on how to contribute to
 
 ## Documentation
 * [Instructions for Adding Another Coverage Type to the `CoverageProcessor` Class](docs/add_new_coverage_type_instructions.md)
-* [Using a Test Database with Cover Agent](docs/database_usage.md)
-* [Cover Agent Feature Flags](docs/features.md)
+* [Using a Test Database with CoverAgent](docs/database_usage.md)
+* [CoverAgent Feature Flags](docs/features.md)
 * [Repo Coverage](docs/repo_coverage.md)
 * [Top Level Sequence Diagram](docs/top_level_sequence_diagram.md)
 * [Usage Examples](docs/usage_examples.md)

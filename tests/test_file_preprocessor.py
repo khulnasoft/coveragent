@@ -3,7 +3,7 @@ import textwrap
 
 import pytest
 
-from coverage_ai.file_preprocessor import FilePreprocessor
+from coveragent.file_preprocessor import FilePreprocessor
 
 
 class TestFilePreprocessor:

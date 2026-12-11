@@ -1,8 +1,7 @@
 # This script retrieves the test results from the unit test database and analyzes them using an LLM
 
-from coverage_ai.ai_caller import AICaller
-from coverage_ai.unit_test_db import UnitTestDB
-
+from coveragent.ai_caller import AICaller
+from coveragent.unit_test_db import UnitTestDB
 
 PROMPT_TEMPLATE = """
 # Description of Task
